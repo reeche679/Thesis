@@ -180,3 +180,12 @@ LOGIN_URL = "/login/"
 # User-uploaded files (e.g. student photos)
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+# Vercel's disk is read-only, so uploads are kept in the database there.
+# Local, Docker and Railway runs keep using MEDIA_ROOT.
+USE_DB_FILE_STORAGE = bool(os.environ.get("VERCEL")) or str(BASE_DIR).startswith("/var/task")
+if USE_DB_FILE_STORAGE:
+    STORAGES = {
+        "default": {"BACKEND": "pos.db_storage.DatabaseStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }

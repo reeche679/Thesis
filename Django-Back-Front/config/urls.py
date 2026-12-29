@@ -20,12 +20,15 @@ from django.contrib import admin
 from django.urls import include, path, re_path
 from django.views.static import serve
 from pos import urls as pos_urls
+from pos.db_storage import serve_db_file
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include(pos_urls)),
 ]
-if settings.DEBUG:
+if settings.USE_DB_FILE_STORAGE:
+    urlpatterns += [re_path(r"^media/(?P<path>.*)$", serve_db_file)]
+elif settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 else:
     # User uploads (profile photos, etc.): not served when DEBUG=False unless we add this.

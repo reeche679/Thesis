@@ -163,3 +163,14 @@ class CurriculumVersion(models.Model):
             raise ValidationError(
                 {"approved_json": "Approved versions must have non-empty approved_json."}
             )
+
+
+class StoredFile(models.Model):
+    """Uploaded file kept in the database (see ``pos.db_storage``)."""
+
+    name = models.CharField(max_length=255, unique=True)
+    content = models.BinaryField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return self.name
