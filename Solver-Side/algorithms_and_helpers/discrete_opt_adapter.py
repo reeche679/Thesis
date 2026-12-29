@@ -46,22 +46,6 @@ class DiscreteOptUnavailableError(RuntimeError):
     pass
 
 
-def _ensure_library_present() -> None:
-    """
-    Guard that discrete-optimization dependency exists in runtime env.
-
-    The search implementation here is custom and does not depend on API
-    stability of the external package, but we still require installation
-    because this backend was selected explicitly by configuration.
-    """
-    try:
-        __import__("discrete_optimization")
-    except Exception as exc:
-        raise DiscreteOptUnavailableError(
-            "discrete-optimization is not available. Install project requirements first."
-        ) from exc
-
-
 def run_discrete_opt_search(
     initial_state: State,
     score_fn: ScoreFn,
@@ -75,7 +59,6 @@ def run_discrete_opt_search(
     Run a simulated-annealing-style search and return:
     (best_state, best_score, is_feasible_best_state).
     """
-    _ensure_library_present()
     cfg = config or DiscreteOptConfig()
     rem = list(remaining)
     t_end = time.perf_counter() + float(cfg.time_budget_seconds) if cfg.time_budget_seconds else None

@@ -4,15 +4,13 @@ whitenoise>=6.6,<7
 reportlab>=4.0,<5
 pdfplumber>=0.10.0
 pypdf>=4.0.0
-pymupdf>=1.24.0
+pymupdf==1.27.2.2
 pdf2image>=1.16.0
 pytesseract>=0.3.10
 Pillow>=10.0.0
-easyocr>=1.7.0
 numpy>=1.20.0
 ortools>=9.8,<10
 jsonschema>=4.0,<5
-discrete-optimization
 cpmpy
 minizinc
 dj-database-url
