@@ -41,6 +41,13 @@ _csrf = os.environ.get("CSRF_TRUSTED_ORIGINS", "")
 CSRF_TRUSTED_ORIGINS = [o.strip() for o in _csrf.split(",") if o.strip()]
 CSRF_TRUSTED_ORIGINS.append("https://programofstudy-generator-bsu.up.railway.app")
 
+# Vercel provides this deployment's own domains (without "https://").
+for _name in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+    _host = os.environ.get(_name, "").strip()
+    if _host:
+        ALLOWED_HOSTS.append(_host)
+        CSRF_TRUSTED_ORIGINS.append(f"https://{_host}")
+
 # When behind Apache/nginx/Cloudflare (trusted), set USE_TRUSTED_REVERSE_PROXY=1
 _use_proxy = os.environ.get("USE_TRUSTED_REVERSE_PROXY", "").strip().lower()
 if _use_proxy in ("1", "true", "yes", "on"):
